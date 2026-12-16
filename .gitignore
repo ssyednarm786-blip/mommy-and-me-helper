@@ -1,0 +1,27 @@
+# dependencies & builds
+node_modules/
+dist/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# native build output (the ios/ and android/ projects themselves ARE committed)
+ios/App/Pods/
+ios/App/App/public/
+ios/App/output/
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/public/
+android/local.properties
+*.keystore
+*.jks
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

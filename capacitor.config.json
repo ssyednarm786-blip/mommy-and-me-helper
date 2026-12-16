@@ -1,0 +1,9 @@
+{
+  "appId": "com.example.mommyandme",
+  "appName": "Mommy & Me",
+  "webDir": "dist",
+  "backgroundColor": "#fbf5e9",
+  "ios": {
+    "contentInset": "never"
+  }
+}
