@@ -31,3 +31,13 @@ export async function fetchCard({ mode, age, trigger, another = false, signal })
   if (!body.card || !body.card.script) throw new ApiError("The answer came back in an odd shape. Tap Try again.");
   return body.card;
 }
+
+/** Flag an AI answer (Google Play requires in-app reporting of AI-generated content). */
+export async function reportCard({ mode, age, trigger, card, reason }) {
+  const res = await fetch(`${BASE}/api/report`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ mode, age, trigger, card, reason }),
+  });
+  if (!res.ok) throw new Error("report failed");
+}

@@ -52,6 +52,11 @@ main { flex: 1; overflow-y: auto; padding-block: 16px; display: flex; flex-direc
 .src { font-size: 13px; color: var(--mute); margin-top: 6px; }
 .acts { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 .acts button { border: 1px solid var(--line); background: var(--bg); color: var(--em); font: 700 14px Nunito, sans-serif; border-radius: 12px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+.acts button.quiet { color: var(--mute); }
+.report { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.report .acts { margin-top: 6px; }
+button.link { border: 0; background: none; padding: 0; color: var(--em); font: inherit; text-decoration: underline; cursor: pointer; }
+.notice a { color: var(--em); }
 .think { display: flex; flex-direction: column; gap: 8px; }
 .bar { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--emSoft), var(--line), var(--emSoft)); background-size: 200% 100%; animation: sh 1.4s linear infinite; }
 @keyframes sh { to { background-position: -200% 0; } }

@@ -1,6 +1,7 @@
 // Small API server: keeps the Claude API key off the phone and only answers app-shaped requests.
 import "dotenv/config";
 import path from "node:path";
+import { appendFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
@@ -62,6 +63,29 @@ app.post("/api/card", async (req, res) => {
     res.status(status).json({ error: status === 429 ? "Busy right now — try again in a minute." : "Couldn't get an answer. Tap Try again." });
   }
 });
+
+// In-app "Report" button (Google Play requires reporting of AI-generated content).
+// Reports go to the server log and to REPORTS_FILE (one JSON object per line).
+const REPORTS_FILE = process.env.REPORTS_FILE || path.join(process.cwd(), "reports.jsonl");
+app.post(
+  "/api/report",
+  rateLimit({ windowMs: 60_000, limit: 10, standardHeaders: "draft-7", legacyHeaders: false }),
+  async (req, res) => {
+    const { mode, age, trigger, card, reason } = req.body || {};
+    if (typeof reason !== "string" || !reason.trim()) return res.status(400).json({ error: "Missing reason." });
+    const entry = {
+      at: new Date().toISOString(),
+      reason: reason.slice(0, 200),
+      mode: String(mode || "").slice(0, 20),
+      age: String(age || "").slice(0, 20),
+      trigger: String(trigger || "").slice(0, 300),
+      card: card && typeof card === "object" ? JSON.stringify(card).slice(0, 4000) : "",
+    };
+    console.log("REPORT", JSON.stringify(entry));
+    try { await appendFile(REPORTS_FILE, JSON.stringify(entry) + "\n"); } catch (e) { console.error("Could not save report:", e.message); }
+    res.json({ ok: true });
+  },
+);
 
 // Serve the built web app (npm run build) for a simple one-server web deploy
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist");

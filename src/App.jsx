@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AGES, MODES, LIB, EXAMPLE_CARD } from "./data/triggers.js";
 import { suggest, ageTag } from "./lib/suggest.js";
-import { fetchCard } from "./lib/api.js";
+import { fetchCard, reportCard } from "./lib/api.js";
 import Card from "./components/Card.jsx";
 import Lantern from "./components/Lantern.jsx";
 
@@ -115,12 +115,21 @@ export default function App() {
               {!m.text.toLowerCase().includes((m.age || "").toLowerCase()) && <small>{m.age}</small>}
             </div>
           ) : (
-            <Card key={m.id} m={m} onRetry={() => retry(m)} onAnother={() => another(m)} />
+            <Card
+              key={m.id}
+              m={m}
+              onRetry={() => retry(m)}
+              onAnother={() => another(m)}
+              onReport={(reason) => reportCard({ mode, age: m.age, trigger: m.trigger, card: m.data, reason })}
+            />
           ),
         )}
 
         {msgs.length > 0 && (
-          <p className="notice">References are checked by AI but can still be wrong — confirm with a trusted teacher or scholar.</p>
+          <p className="notice">
+            Answers are AI-generated and can be wrong — confirm with a trusted teacher or scholar. Tap Report on any card that looks off.{" "}
+            <a href="/privacy.html" target="_blank" rel="noreferrer">Privacy</a>
+          </p>
         )}
       </main>
 
